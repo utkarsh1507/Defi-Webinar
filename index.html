@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Blockchain Webinar — Digichain Pioneers</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #080b14;
+    --glass: rgba(255,255,255,0.05);
+    --glass2: rgba(255,255,255,0.03);
+    --blue: #4f8cff;
+    --purple: #7c3aed;
+    --cyan: #22d3ee;
+    --neon-blue: #60a5fa;
+    --neon-purple: #c084fc;
+    --neon-cyan: #22d3ee;
+    --accent: #818cf8;
+    --glow-blue: rgba(79,140,255,0.25);
+    --glow-purple: rgba(168,85,247,0.2);
+    --glow-cyan: rgba(34,211,238,0.2);
+    --text-dark: #f1f5f9;
+    --text-mid: #cbd5e1;
+    --text-soft: #94a3b8;
+    --border: rgba(129,140,248,0.15);
+    --neon-glow: 0 0 24px rgba(129,140,248,0.5), 0 0 60px rgba(168,85,247,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── CANVAS BG ── */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* ── GRADIENT MESH ── */
+  .mesh {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatMesh 8s ease-in-out infinite alternate;
+  }
+  .mesh-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(99,102,241,0.35) 0%, transparent 70%); top: -100px; right: -100px; }
+  .mesh-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(34,211,238,0.28) 0%, transparent 70%); bottom: 100px; left: -100px; animation-delay: -4s; }
+  .mesh-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(168,85,247,0.25) 0%, transparent 70%); top: 40%; left: 40%; animation-delay: -2s; }
+  @keyframes floatMesh { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.08); } }
+
+  /* ── LAYOUT ── */
+  .wrap { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 0;
+    background: rgba(8,11,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo img { height: 44px; width: auto; display: block; filter: drop-shadow(0 0 10px rgba(168,85,247,0.5)); }
+  .nav-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500;
+    padding: 5px 14px; border-radius: 20px;
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 160px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500;
+    padding: 7px 18px; border-radius: 30px;
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+    box-shadow: 0 4px 20px var(--glow-blue);
+  }
+  .hero-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 50%, var(--neon-cyan) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(99,102,241,0.3));
+  }
+
+  .hero-sub {
+    font-size: 1.15rem; font-weight: 500; color: var(--text-mid);
+    margin-bottom: 10px; letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-hosted {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-soft);
+    margin-bottom: 40px; letter-spacing: 0.08em;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-hosted strong { color: var(--accent); }
+
+  /* ── CTA BUTTON ── */
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 44px; border-radius: 50px;
+    font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+    color: #fff;
+    border: none; cursor: pointer;
+    box-shadow: 0 0 30px rgba(99,102,241,0.5), 0 0 80px rgba(99,102,241,0.2), 0 8px 30px rgba(0,0,0,0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  .cta-btn:hover::before { left: 100%; }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 50px rgba(99,102,241,0.7), 0 0 100px rgba(99,102,241,0.3), 0 12px 40px rgba(0,0,0,0.2); }
+  .cta-btn .arrow { font-size: 1.1rem; transition: transform 0.2s; }
+  .cta-btn:hover .arrow { transform: translateX(4px); }
+
+  /* ── COUNTDOWN ── */
+  .countdown-wrap {
+    margin: 56px auto 0; max-width: 680px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .countdown-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text-soft); margin-bottom: 18px;
+  }
+  .countdown {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .cd-unit {
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 28px; min-width: 100px; text-align: center;
+    box-shadow: 0 4px 30px var(--glow-blue), inset 0 1px 0 rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+  .cd-unit::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    opacity: 0.4;
+  }
+  .cd-num {
+    font-family: 'Orbitron', monospace; font-size: 2.4rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; display: block;
+  }
+  .cd-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; color: var(--text-soft); text-transform: uppercase; margin-top: 6px; }
+
+  /* ── EVENT INFO CARDS ── */
+  .info-row {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin: 64px auto 0; max-width: 860px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .info-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 40px;
+    padding: 12px 22px;
+    box-shadow: 0 4px 20px var(--glow-purple), inset 0 1px 0 rgba(255,255,255,0.06);
+    font-size: 0.88rem; font-weight: 600; color: var(--text-mid);
+  }
+  .info-chip .icon { font-size: 1.1rem; }
+
+  /* ── DEFI LOGOS ── */
+  .defi-section { padding: 64px 0 0; text-align: center; animation: fadeUp 0.8s 0.6s ease both; }
+  .defi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 24px; }
+  .defi-logos { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .defi-logo {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 40px;
+    padding: 10px 22px;
+    box-shadow: 0 4px 20px var(--glow-blue), inset 0 1px 0 rgba(255,255,255,0.06);
+    font-weight: 700; font-size: 0.9rem; color: var(--text-mid);
+    animation: floatLogo 3s ease-in-out infinite alternate;
+    transition: box-shadow 0.3s;
+  }
+  .defi-logo:hover { box-shadow: 0 0 30px var(--glow-purple), inset 0 1px 0 rgba(255,255,255,0.06); }
+  .defi-logo:nth-child(2) { animation-delay: -1s; }
+  .defi-logo:nth-child(3) { animation-delay: -2s; }
+  @keyframes floatLogo { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Orbitron', monospace; font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900; text-align: center;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+  .section-sub { text-align: center; color: var(--text-soft); font-size: 0.95rem; margin-bottom: 48px; }
+
+  /* ── NFT CERTIFICATE ── */
+  .nft-section { padding: 100px 0; }
+  .nft-card-wrap { display: flex; align-items: center; gap: 60px; justify-content: center; flex-wrap: wrap; }
+
+  .nft-card {
+    width: 300px; height: 380px;
+    background: linear-gradient(145deg, rgba(15,20,40,0.95) 0%, rgba(20,15,45,0.9) 100%);
+    border: 1.5px solid rgba(99,102,241,0.3);
+    border-radius: 28px;
+    padding: 30px 24px;
+    box-shadow: 0 0 60px rgba(99,102,241,0.2), 0 20px 60px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.07);
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+    animation: nftFloat 4s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  @keyframes nftFloat {
+    from { transform: translateY(0) rotate(-1deg); box-shadow: 0 0 60px rgba(99,102,241,0.2), 0 20px 60px rgba(0,0,0,0.1); }
+    to { transform: translateY(-14px) rotate(1deg); box-shadow: 0 0 80px rgba(99,102,241,0.4), 0 40px 80px rgba(0,0,0,0.12); }
+  }
+  .nft-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent 0%, rgba(99,102,241,0.08) 20%, transparent 40%, rgba(34,211,238,0.06) 60%, transparent 80%);
+    animation: hologram 6s linear infinite;
+  }
+  @keyframes hologram { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .nft-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), var(--neon-cyan), transparent);
+    animation: scanline 3s ease-in-out infinite;
+  }
+  @keyframes scanline { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  .nft-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em;
+    color: var(--neon-purple); background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 20px; padding: 4px 12px; margin-bottom: 16px;
+  }
+  .nft-icon-area {
+    width: 100%; height: 140px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(34,211,238,0.12));
+    border: 1px solid rgba(99,102,241,0.15);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin-bottom: 18px; overflow: hidden;
+  }
+  .nft-cert-icon { font-size: 3.5rem; position: relative; z-index: 1; }
+  .spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; animation: sparkAnim 2s ease-in-out infinite; }
+  .spark-1 { background: var(--neon-cyan); top: 20%; left: 20%; animation-delay: 0s; }
+  .spark-2 { background: var(--neon-purple); top: 60%; right: 20%; animation-delay: 0.6s; }
+  .spark-3 { background: var(--neon-blue); bottom: 20%; left: 45%; animation-delay: 1.2s; }
+  @keyframes sparkAnim { 0%,100% { transform: scale(0); opacity: 0; } 50% { transform: scale(3); opacity: 1; } }
+
+  .nft-card-title { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 1rem; color: var(--text-dark); margin-bottom: 6px; }
+  .nft-card-sub { font-size: 0.78rem; color: var(--text-soft); line-height: 1.5; margin-bottom: 18px; }
+  .nft-wallet {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-soft);
+    background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15); border-radius: 10px; padding: 8px 12px;
+  }
+  .wallet-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan); animation: pulse 1.5s infinite; }
+
+  .nft-info { flex: 1; min-width: 280px; }
+  .nft-info h2 { font-family: 'Orbitron', monospace; font-weight: 900; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 18px; }
+  .nft-info h2 .grad { background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nft-info p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 28px; }
+  .nft-features { display: flex; flex-direction: column; gap: 12px; }
+  .nft-feat {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px;
+    font-size: 0.88rem; font-weight: 600; color: var(--text-mid);
+    box-shadow: 0 2px 12px var(--glow-blue);
+  }
+  .feat-icon { font-size: 1.2rem; }
+
+  /* ── WHAT YOU'LL LEARN ── */
+  .learn-section { padding: 80px 0; }
+  .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .learn-card {
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px;
+    box-shadow: 0 4px 30px var(--glow-blue), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .learn-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .learn-card:hover { transform: translateY(-6px); box-shadow: 0 12px 50px var(--glow-purple), inset 0 1px 0 rgba(255,255,255,0.06); }
+  .learn-card:hover::before { opacity: 1; }
+  .learn-num { font-family: 'Orbitron', monospace; font-size: 0.65rem; color: var(--neon-purple); letter-spacing: 0.15em; margin-bottom: 12px; }
+  .learn-icon { font-size: 2rem; margin-bottom: 14px; }
+  .learn-title { font-weight: 700; font-size: 1rem; color: var(--text-dark); margin-bottom: 8px; }
+  .learn-desc { font-size: 0.83rem; color: var(--text-soft); line-height: 1.55; }
+
+  /* ── HOSTS ── */
+  .hosts-section { padding: 80px 0; text-align: center; }
+  .hosts-row { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-top: 0; }
+  .host-card {
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 24px; padding: 36px 40px;
+    box-shadow: 0 4px 40px var(--glow-blue), inset 0 1px 0 rgba(255,255,255,0.06);
+    text-align: center; min-width: 200px;
+    transition: transform 0.3s;
+  }
+  .host-card:hover { transform: translateY(-6px); }
+  .host-avatar {
+    width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 900; color: #fff;
+    box-shadow: 0 0 30px rgba(99,102,241,0.4);
+    position: relative;
+  }
+  .host-avatar::after {
+    content: ''; position: absolute; inset: -3px; border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out; mask-composite: exclude;
+  }
+  .host-name { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 1.1rem; color: var(--text-dark); }
+  .host-role { font-size: 0.78rem; color: var(--text-soft); margin-top: 4px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta {
+    padding: 80px 0 60px; text-align: center;
+    background: linear-gradient(180deg, transparent 0%, rgba(99,102,241,0.08) 100%);
+  }
+  .bottom-cta h2 { font-family: 'Orbitron', monospace; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 14px; }
+  .bottom-cta p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 36px; }
+  .free-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em;
+    padding: 5px 16px; border-radius: 20px;
+    background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3);
+    color: var(--neon-cyan); margin-bottom: 28px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 0;
+    border-top: 1px solid var(--border);
+    background: rgba(4,6,14,0.98);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Revolution section */
+  .revolution-section {
+    padding: 80px 0 60px;
+    position: relative;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent 0%, rgba(52,211,153,0.03) 50%, transparent 100%);
+  }
+  .footer-revolution-title {
+    font-family: 'Orbitron', monospace; font-weight: 900;
+    font-size: clamp(1rem, 2.5vw, 1.5rem); letter-spacing: 0.06em;
+    text-align: center; margin-bottom: 10px; color: var(--text-dark);
+  }
+  .footer-revolution-sub {
+    text-align: center; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--text-soft); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 44px;
+  }
+
+  /* CeFi → DeFi scene */
+  .revolution-scene {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; position: relative; max-width: 780px; margin: 0 auto;
+  }
+
+  /* Bank card */
+  .rev-card {
+    width: 180px; flex-shrink: 0; text-align: center;
+    background: rgba(255,255,255,0.04); border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08); padding: 24px 18px;
+    position: relative;
+  }
+  .rev-card.cefi { border-color: rgba(248,113,113,0.2); box-shadow: 0 0 30px rgba(248,113,113,0.06); }
+  .rev-card.defi { border-color: rgba(52,211,153,0.25); box-shadow: 0 0 30px rgba(52,211,153,0.1); animation: defiPulse 3s ease-in-out infinite; }
+  @keyframes defiPulse { 0%,100%{box-shadow:0 0 30px rgba(52,211,153,0.1);} 50%{box-shadow:0 0 50px rgba(52,211,153,0.25),0 0 80px rgba(99,102,241,0.1);} }
+
+  .rev-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+  .rev-label { font-family: 'Orbitron', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 4px; }
+  .cefi .rev-label { color: #f87171; }
+  .defi .rev-label { color: #34d399; }
+  .rev-desc { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-soft); line-height: 1.5; }
+
+  /* Strikethrough on CeFi */
+  .cefi-strike {
+    position: absolute; top: 50%; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, #f87171, transparent);
+    transform-origin: left center;
+    animation: strikeAnim 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes strikeAnim { 0%{opacity:0.3;transform:scaleX(0.7);} 100%{opacity:1;transform:scaleX(1);} }
+
+  /* Arrow / transition zone */
+  .rev-arrow-zone {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    position: relative; padding: 0 8px;
+  }
+  .rev-arrow-track {
+    width: 100%; height: 40px; position: relative; overflow: hidden;
+  }
+  .rev-arrow-line {
+    position: absolute; top: 50%; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, rgba(248,113,113,0.4), var(--neon-cyan), rgba(52,211,153,0.6));
+    transform: translateY(-50%);
+  }
+  /* animated packets flowing left→right */
+  .rev-packet {
+    position: absolute; top: 50%; width: 10px; height: 10px;
+    border-radius: 50%; transform: translateY(-50%);
+    box-shadow: 0 0 8px currentColor;
+  }
+  .rev-packet-1 { background: var(--neon-cyan); color: var(--neon-cyan); animation: packetFlow 2.2s linear infinite; }
+  .rev-packet-2 { background: #a855f7; color: #a855f7; animation: packetFlow 2.2s linear infinite 0.7s; }
+  .rev-packet-3 { background: #34d399; color: #34d399; animation: packetFlow 2.2s linear infinite 1.4s; }
+  @keyframes packetFlow { 0%{left:-10px;opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{left:100%;opacity:0;} }
+
+  .rev-vs {
+    font-family: 'Orbitron', monospace; font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--neon-cyan); margin-top: 8px; text-align: center;
+    animation: pulse 2s infinite;
+  }
+  .rev-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .rev-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em;
+    padding: 2px 8px; border-radius: 10px;
+    background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.2); color: var(--accent);
+  }
+
+  /* Stat pills below scene */
+  .footer-stats {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .fstat {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 30px; padding: 8px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-soft);
+  }
+  .fstat-val { color: var(--neon-cyan); font-weight: 700; font-size: 0.8rem; }
+
+  /* Footer bottom row */
+  .footer-bottom {
+    padding: 28px 0;
+  }
+  footer .footer-bottom .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-logo img { height: 36px; width: auto; filter: drop-shadow(0 0 8px rgba(168,85,247,0.4)); }
+  .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 30px;
+    background: rgba(255,255,255,0.05); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); text-decoration: none;
+    font-size: 0.78rem; font-weight: 600; color: var(--text-mid);
+    transition: all 0.25s;
+  }
+  .social-btn:hover { transform: translateY(-2px); box-shadow: 0 0 16px var(--glow-purple); color: var(--accent); border-color: var(--accent); }
+  .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-soft); letter-spacing: 0.06em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MINTING ANIMATION ── */
+  .mint-ring {
+    position: absolute; bottom: -10px; right: -10px;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(34,211,238,0.4);
+    animation: mintRing 2s ease-in-out infinite;
+  }
+  .mint-ring-2 { animation-delay: 0.7s; border-color: rgba(168,85,247,0.3); }
+  @keyframes mintRing { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
+
+  /* ── BLOCKCHAIN NODES ── */
+  .nodes-visual {
+    width: 100%; max-width: 460px; height: 180px;
+    margin: 40px auto 0;
+    position: relative;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  /* ══════════════════════════════════
+     MOBILE RESPONSIVE — max 768px
+  ══════════════════════════════════ */
+  @media (max-width: 768px) {
+
+    /* Nav */
+    nav { padding: 12px 0; }
+    .nav-logo img { height: 34px; }
+    .nav-badge { font-size: 0.6rem; padding: 4px 10px; }
+
+    /* Hero */
+    .hero { padding: 120px 0 60px; }
+    .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+    .hero-sub-line { font-size: 0.85rem; }
+    .defi-ticker-bar { flex-direction: column; gap: 8px; align-items: flex-start; padding: 10px 14px; }
+    .ticker-label { align-self: flex-start; }
+
+    /* Info chips */
+    .info-row { gap: 10px; }
+    .info-chip { font-size: 0.78rem; padding: 9px 14px; }
+
+    /* Countdown */
+    .cd-unit { min-width: 72px; padding: 14px 16px; }
+    .cd-num { font-size: 1.8rem; }
+    .countdown { gap: 10px; }
+
+    /* NFT section */
+    .nft-card-wrap { flex-direction: column; align-items: center; gap: 36px; }
+    .nft-card { width: 100%; max-width: 320px; }
+    .nft-info { text-align: center; }
+    .nft-features { align-items: center; }
+
+    /* Learn grid */
+    .learn-grid { grid-template-columns: 1fr; }
+
+    /* Hosts */
+    .hosts-row { flex-direction: column; align-items: center; }
+    .host-card { width: 100%; max-width: 300px; }
+
+    /* Revolution scene — stack vertically */
+    .revolution-scene {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .rev-card { width: 100%; max-width: 300px; }
+    .rev-arrow-zone {
+      width: 100%; padding: 16px 0;
+      flex-direction: row; flex-wrap: wrap;
+      justify-content: center; gap: 8px;
+    }
+    .rev-arrow-track { display: none; }
+    .rev-vs { font-size: 0.8rem; transform: rotate(90deg); margin: 0 8px; }
+    .rev-tags { justify-content: center; }
+
+    /* Stats */
+    .footer-stats { gap: 8px; }
+    .fstat { font-size: 0.62rem; padding: 6px 12px; }
+    .fstat-val { font-size: 0.72rem; }
+
+    /* Footer bottom */
+    .footer-bottom .wrap { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+    .social-links { justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .social-btn { font-size: 0.72rem; padding: 8px 12px; }
+    .footer-copy { text-align: center; }
+
+    /* Nodes SVG hide on tiny screens */
+    .nodes-visual { height: 120px; }
+
+    /* DeFi logos */
+    .defi-logos { gap: 10px; }
+    .defi-logo { padding: 8px 14px; font-size: 0.8rem; }
+
+    /* Section padding */
+    .nft-section, .learn-section, .hosts-section, .revolution-section { padding: 60px 0; }
+    .bottom-cta { padding: 60px 0 40px; }
+  }
+
+  /* ── Extra small — 480px ── */
+  @media (max-width: 480px) {
+    .hero-title { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+    .cta-btn { padding: 14px 28px; font-size: 0.8rem; }
+    .countdown { gap: 8px; }
+    .cd-unit { min-width: 60px; padding: 12px 10px; }
+    .cd-num { font-size: 1.5rem; }
+    .hero-tag { font-size: 0.62rem; }
+    .section-title { font-size: 1.3rem; }
+    .footer-revolution-title { font-size: 1rem; }
+  }
+
+  /* ── ANIMATED SUBTITLE ── */
+  .hero-sub-wrap { margin-bottom: 10px; animation: fadeUp 0.8s 0.2s ease both; }
+
+  .hero-sub-line {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Orbitron', monospace; font-weight: 700;
+    font-size: clamp(0.95rem, 2.5vw, 1.35rem);
+    letter-spacing: 0.06em;
+    background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--neon-blue) 40%, var(--neon-purple) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(99,102,241,0.5));
+    margin-bottom: 14px;
+  }
+  .chain-icon { -webkit-text-fill-color: initial; filter: none; font-size: 1.1rem; animation: chainPulse 2s ease-in-out infinite; }
+  @keyframes chainPulse { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(15deg);} }
+
+  .cursor-blink {
+    -webkit-text-fill-color: var(--neon-cyan);
+    animation: blink 0.75s step-end infinite;
+    font-weight: 300;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+  /* DeFi ticker */
+  .defi-ticker-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.04); backdrop-filter: blur(14px);
+    border: 1px solid rgba(34,211,238,0.2); border-radius: 40px;
+    padding: 8px 16px 8px 12px;
+    max-width: 640px; margin: 0 auto;
+    box-shadow: 0 0 20px rgba(34,211,238,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+  }
+  .ticker-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--neon-cyan);
+    background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 20px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  .ticker-track { flex: 1; overflow: hidden; position: relative; }
+  .ticker-inner {
+    display: flex; gap: 18px; align-items: center;
+    white-space: nowrap;
+    animation: tickerScroll 18s linear infinite;
+  }
+  @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .tick-item { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; }
+  .tick-val { color: var(--text-mid); }
+  .tick-green { color: #34d399; }
+  .tick-red { color: #f87171; }
+  .tick-sep { color: var(--border); }
+
+</style>
+</head>
+<body>
+
+<!-- Background mesh -->
+<div class="mesh mesh-1"></div>
+<div class="mesh mesh-2"></div>
+<div class="mesh mesh-3"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <div class="nav-logo"><img src="digichain_logo.png" alt="Digichain Pioneers"></div>
+    <div class="nav-badge">⚡ Free Webinar</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tag">🔗 Blockchain &amp; DeFi • April 18, 2026</div>
+    <h1 class="hero-title">
+      Free<br><span class="grad">Blockchain Webinar</span>
+    </h1>
+    <!-- ANIMATED SUBTITLE -->
+    <div class="hero-sub-wrap">
+      <div class="hero-sub-line">
+        <span class="chain-icon">⛓</span>
+        <span class="sub-word" id="typed-main"></span><span class="cursor-blink">|</span>
+      </div>
+      <div class="defi-ticker-bar">
+        <span class="ticker-label">LIVE DeFi</span>
+        <div class="ticker-track">
+          <div class="ticker-inner" id="ticker-inner">
+            <span class="tick-item tick-green">ETH <span class="tick-val">$3,241.58</span> ▲ 2.4%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">UNI <span class="tick-val">$12.87</span> ▲ 1.1%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-red">AAVE <span class="tick-val">$98.33</span> ▼ 0.8%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">BTC <span class="tick-val">$71,420</span> ▲ 3.2%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">SOL <span class="tick-val">$182.40</span> ▲ 1.7%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-red">MATIC <span class="tick-val">$0.94</span> ▼ 0.5%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">ETH <span class="tick-val">$3,241.58</span> ▲ 2.4%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">UNI <span class="tick-val">$12.87</span> ▲ 1.1%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-red">AAVE <span class="tick-val">$98.33</span> ▼ 0.8%</span>
+            <span class="tick-sep">·</span>
+            <span class="tick-item tick-green">BTC <span class="tick-val">$71,420</span> ▲ 3.2%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hero-hosted">Hosted by <strong>Digichain Pioneers</strong> &nbsp;·&nbsp; 12:00 PM IST</p>
+
+    <a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdvsDcXeD-bwfRgfeM2vD7NRbVY2pqU9WVvFf-l_GwovNv7_w/viewform" target="_blank" rel="noopener">
+      Register Now <span class="arrow">→</span>
+    </a>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap">
+      <div class="countdown-label">⏱ Event Starts In</div>
+      <div class="countdown">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><div class="cd-lbl">Hours</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><div class="cd-lbl">Mins</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><div class="cd-lbl">Secs</div></div>
+      </div>
+    </div>
+
+    <!-- INFO CHIPS -->
+    <div class="info-row">
+      <div class="info-chip"><span class="icon">📅</span> April 18, 2026</div>
+      <div class="info-chip"><span class="icon">🕛</span> 12:00 PM IST</div>
+      <div class="info-chip"><span class="icon">💻</span> Online — Free to Join</div>
+      <div class="info-chip"><span class="icon">🎓</span> NFT Certificate</div>
+    </div>
+
+    <!-- NODES SVG -->
+    <div class="nodes-visual">
+      <svg width="100%" height="180" viewBox="0 0 460 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- lines -->
+        <line x1="60" y1="90" x2="140" y2="50" stroke="url(#lineGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite"/>
+        </line>
+        <line x1="60" y1="90" x2="140" y2="130" stroke="url(#lineGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2.5s" repeatCount="indefinite"/>
+        </line>
+        <line x1="140" y1="50" x2="230" y2="90" stroke="url(#lineGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.8s" repeatCount="indefinite"/>
+        </line>
+        <line x1="140" y1="130" x2="230" y2="90" stroke="url(#lineGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2.2s" repeatCount="indefinite"/>
+        </line>
+        <line x1="230" y1="90" x2="320" y2="50" stroke="url(#lineGrad2)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.6s" repeatCount="indefinite"/>
+        </line>
+        <line x1="230" y1="90" x2="320" y2="130" stroke="url(#lineGrad2)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2.8s" repeatCount="indefinite"/>
+        </line>
+        <line x1="320" y1="50" x2="400" y2="90" stroke="url(#lineGrad2)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite"/>
+        </line>
+        <line x1="320" y1="130" x2="400" y2="90" stroke="url(#lineGrad2)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <!-- nodes -->
+        <circle cx="60" cy="90" r="14" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="14;17;14" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="60" cy="90" r="7" fill="rgba(99,102,241,0.8)"/>
+        <circle cx="140" cy="50" r="12" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="12;15;12" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="140" cy="50" r="6" fill="rgba(34,211,238,0.9)"/>
+        <circle cx="140" cy="130" r="12" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="12;15;12" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="140" cy="130" r="6" fill="rgba(168,85,247,0.9)"/>
+        <circle cx="230" cy="90" r="20" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.6)" stroke-width="2">
+          <animate attributeName="r" values="20;24;20" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="230" cy="90" r="10" fill="url(#nodeCenter)"/>
+        <circle cx="320" cy="50" r="12" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="12;15;12" dur="2.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="320" cy="50" r="6" fill="rgba(34,211,238,0.9)"/>
+        <circle cx="320" cy="130" r="12" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="12;15;12" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="320" cy="130" r="6" fill="rgba(168,85,247,0.9)"/>
+        <circle cx="400" cy="90" r="14" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.5)" stroke-width="1.5">
+          <animate attributeName="r" values="14;17;14" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="400" cy="90" r="7" fill="rgba(99,102,241,0.8)"/>
+        <!-- data packets -->
+        <circle r="4" fill="var(--neon-cyan)" filter="url(#glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" path="M60,90 L140,50 L230,90 L320,50 L400,90"/>
+        </circle>
+        <circle r="3.5" fill="var(--neon-purple)" filter="url(#glow)">
+          <animateMotion dur="3s" repeatCount="indefinite" path="M400,90 L320,130 L230,90 L140,130 L60,90"/>
+        </circle>
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.8"/>
+          </linearGradient>
+          <linearGradient id="lineGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.8"/>
+          </linearGradient>
+          <radialGradient id="nodeCenter">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- DEFI LOGOS -->
+    <div class="defi-section">
+      <div class="defi-label">Exploring the DeFi Ecosystem</div>
+      <div class="defi-logos">
+        <div class="defi-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Ethereum
+        </div>
+        <div class="defi-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 16l-3-3 3-3M17 16l3-3-3-3M14 5l-4 14" stroke="#ff007a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Uniswap
+        </div>
+        <div class="defi-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#b6509e" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#b6509e" stroke-width="2" stroke-linecap="round"/></svg>
+          Aave
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NFT CERTIFICATE -->
+<section class="nft-section">
+  <div class="wrap">
+    <div class="nft-card-wrap reveal">
+      <!-- NFT CARD -->
+      <div class="nft-card">
+        <div class="nft-badge">✦ NFT CREDENTIAL</div>
+        <div class="nft-icon-area">
+          <div class="nft-cert-icon">🎓</div>
+          <div class="spark spark-1"></div>
+          <div class="spark spark-2"></div>
+          <div class="spark spark-3"></div>
+        </div>
+        <div class="nft-card-title">Blockchain Certificate</div>
+        <div class="nft-card-sub">Digichain Pioneers · April 18, 2026</div>
+        <div class="nft-wallet">
+          <div class="wallet-dot"></div>
+          <span>Minting to your wallet…</span>
+        </div>
+        <div class="mint-ring"></div>
+        <div class="mint-ring mint-ring-2"></div>
+      </div>
+
+      <!-- NFT INFO -->
+      <div class="nft-info">
+        <h2>🎓 Get Certified with<br><span class="grad">NFT Credentials</span></h2>
+        <p>Receive your certificate as a blockchain-verified NFT — minted directly to your wallet after completing the webinar. A credential that lives on-chain, forever.</p>
+        <div class="nft-features">
+          <div class="nft-feat"><span class="feat-icon">⛓️</span> On-chain verification — tamper-proof</div>
+          <div class="nft-feat"><span class="feat-icon">🔮</span> Holographic NFT design</div>
+          <div class="nft-feat"><span class="feat-icon">💎</span> Minted directly to your wallet</div>
+          <div class="nft-feat"><span class="feat-icon">🚀</span> Shareable on LinkedIn &amp; socials</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="learn-section">
+  <div class="wrap">
+    <p class="section-title reveal">What You'll Learn</p>
+    <p class="section-sub reveal">A structured deep dive into blockchain and the DeFi universe</p>
+    <div class="learn-grid">
+      <div class="learn-card reveal">
+        <div class="learn-num">MODULE 01</div>
+        <div class="learn-icon">🔗</div>
+        <div class="learn-title">Blockchain Fundamentals</div>
+        <div class="learn-desc">How distributed ledgers work, consensus mechanisms, and why blockchain is revolutionary.</div>
+      </div>
+      <div class="learn-card reveal">
+        <div class="learn-num">MODULE 02</div>
+        <div class="learn-icon">💱</div>
+        <div class="learn-title">DeFi Ecosystem</div>
+        <div class="learn-desc">Decentralized exchanges, lending protocols, yield farming, and liquidity pools explained.</div>
+      </div>
+      <div class="learn-card reveal">
+        <div class="learn-num">MODULE 03</div>
+        <div class="learn-icon">📜</div>
+        <div class="learn-title">Smart Contracts</div>
+        <div class="learn-desc">Self-executing code on the blockchain — how contracts automate trust and eliminate middlemen.</div>
+      </div>
+      <div class="learn-card reveal">
+        <div class="learn-num">MODULE 04</div>
+        <div class="learn-icon">🖼️</div>
+        <div class="learn-title">NFTs &amp; Web3</div>
+        <div class="learn-desc">Digital ownership, NFT standards, wallets, and how Web3 is reshaping the internet.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSTS -->
+<section class="hosts-section">
+  <div class="wrap">
+    <p class="section-title reveal">Your Hosts</p>
+    <p class="section-sub reveal">Industry practitioners bringing real-world blockchain expertise</p>
+    <div class="hosts-row">
+      <div class="host-card reveal">
+        <div class="host-avatar">V</div>
+        <div class="host-name">Varun</div>
+        <div class="host-role">Blockchain &amp; Crypto Expert</div>
+      </div>
+      <div class="host-card reveal">
+        <div class="host-avatar">U</div>
+        <div class="host-name">Utkarsh</div>
+        <div class="host-role">Blockchain Developer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CEFI → DEFI REVOLUTION SECTION -->
+<section class="revolution-section">
+  <div class="wrap">
+    <div class="footer-revolution-title reveal">The Financial Revolution Is Here</div>
+    <div class="footer-revolution-sub reveal">Centralized banks are being replaced by open, borderless DeFi protocols</div>
+
+    <div class="revolution-scene reveal">
+
+      <!-- CeFi / Bank side -->
+      <div class="rev-card cefi">
+        <div class="cefi-strike"></div>
+        <span class="rev-icon">🏦</span>
+        <div class="rev-label">CEFI BANK</div>
+        <div class="rev-desc">Gatekeeper<br>Middlemen<br>Restricted hours<br>High fees<br>No transparency</div>
+      </div>
+
+      <!-- Arrow / transition zone -->
+      <div class="rev-arrow-zone">
+        <div class="rev-arrow-track">
+          <div class="rev-arrow-line"></div>
+          <div class="rev-packet rev-packet-1"></div>
+          <div class="rev-packet rev-packet-2"></div>
+          <div class="rev-packet rev-packet-3"></div>
+        </div>
+        <div class="rev-vs">REPLACED BY →</div>
+        <div class="rev-tags">
+          <span class="rev-tag">Smart Contracts</span>
+          <span class="rev-tag">No KYC</span>
+          <span class="rev-tag">24/7</span>
+          <span class="rev-tag">Trustless</span>
+        </div>
+      </div>
+
+      <!-- DeFi side -->
+      <div class="rev-card defi">
+        <span class="rev-icon">⛓️</span>
+        <div class="rev-label">DEFI PROTOCOL</div>
+        <div class="rev-desc">Open access<br>Permissionless<br>Always on-chain<br>Near-zero fees<br>Full transparency</div>
+      </div>
+
+    </div>
+
+    <!-- DeFi stats -->
+    <div class="footer-stats reveal">
+      <div class="fstat">TVL <span class="fstat-val">$98B+</span> Locked in DeFi</div>
+      <div class="fstat">Protocols <span class="fstat-val">500+</span> Active</div>
+      <div class="fstat">Users <span class="fstat-val">7M+</span> Worldwide</div>
+      <div class="fstat">Yield <span class="fstat-val">Up to 20% APY</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="wrap">
+    <div class="free-tag reveal">✅ 100% FREE — No Credit Card Required</div>
+    <h2 class="reveal">Ready to Enter<br><span class="grad">Web3?</span></h2>
+    <p class="reveal">Join hundreds of learners building blockchain-native skills. Limited seats — register now.</p>
+    <a class="cta-btn reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSdvsDcXeD-bwfRgfeM2vD7NRbVY2pqU9WVvFf-l_GwovNv7_w/viewform" target="_blank" rel="noopener">
+      Secure Your Spot <span class="arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="wrap">
+      <div class="footer-logo"><img src="digichain_logo.png" alt="Digichain Pioneers"></div>
+      <div class="social-links">
+        <a class="social-btn" href="https://www.instagram.com/digichain_pioneers" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a class="social-btn" href="https://chat.whatsapp.com/DiuJ4vC4rbv4nhn52bAwJb" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.22-3.48-8.52z" fill="#25D366"/><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.89-.79-1.5-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.64-.93-2.25-.24-.58-.5-.5-.68-.51H6.5c-.2 0-.5.07-.77.37-.26.3-1 1-1 2.43 0 1.43 1.03 2.82 1.18 3.02.15.2 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.6.69.22 1.32.19 1.81.11.55-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" fill="white"/></svg>
+          WhatsApp
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/company/digichain-pioneers/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2"/><path d="M7 10v7M7 7v.5M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="footer-copy">© 2026 Digichain Pioneers. All rights reserved.</div>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+// ── COUNTDOWN TIMER ──
+(function() {
+  const target = new Date('2026-04-18T12:00:00+05:30').getTime();
+  function update() {
+    const now = Date.now();
+    const diff = target - now;
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  update();
+  setInterval(update, 1000);
+})();
+
+// ── PARTICLE CANVAS ──
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['rgba(99,102,241,', 'rgba(34,211,238,', 'rgba(168,85,247,'];
+
+  for (let i = 0; i < 70; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2.5 + 0.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: Math.random() * 0.5 + 0.2,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+
+      // draw connections
+      particles.forEach(q => {
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120 && dist > 0) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = p.color + (0.08 * (1 - dist/120)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      });
+    });
+    animId = requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── SCROLL REVEAL ──
+(function() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ── TYPEWRITER ──
+(function(){
+  const phrases = [
+    'Blockchain Fundamentals',
+    'DeFi Ecosystem',
+    'Smart Contracts',
+    'Web3 & NFTs',
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typed-main');
+  if (!el) return;
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+      setTimeout(type, 68);
+    } else {
+      el.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi+1) % phrases.length; setTimeout(type, 300); return; }
+      setTimeout(type, 34);
+    }
+  }
+  setTimeout(type, 600);
+})();
+
+</script>
+</body>
+</html>
